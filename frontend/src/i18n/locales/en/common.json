@@ -240,23 +240,23 @@
     "noProjectsFound": "No projects found"
   },
   "betaWorkspaces": {
-    "title": "Try the new UI",
-    "intro": "We've rebuilt Vibe Kanban's UI from the ground up, and you've been invited to try it.",
-    "newUiDescription": "The new UI is optimised for day-to-day work: juggling agents, previewing changes, and reviewing code. It also unlocks features that aren't available in the old UI:",
+    "title": "Try the new experience",
+    "intro": "We've rebuilt Vibe Kanban's interface from the ground up for Product Managers.",
+    "newUiDescription": "The new experience is optimized for feature discovery and requirements definition:",
     "newFeatures": {
-      "multiRepo": "Edit multiple repositories at the same time",
-      "multiAgent": "Run multiple agent conversations (even across different agents) in a single workspace",
+      "multiRepo": "Analyze features across multiple products",
+      "multiAgent": "Run multiple discovery sessions in parallel",
       "commandBar": "Faster navigation with the command bar"
     },
     "oldUiDescription": "For now, a few things still live in the current UI:",
     "oldFeatures": {
-      "kanban": "Managing tasks on the kanban board",
+      "kanban": "Managing your backlog",
       "settings": "Changing settings",
       "projects": "Managing projects"
     },
     "transition": "During the transition over the next few weeks, you'll move between both.",
     "optOutNote": "Want to opt out? You can switch back to the current UI at any time in Settings.",
-    "joinBeta": "Join Beta",
+    "joinBeta": "Try It",
     "maybeLater": "Maybe Later"
   },
   "workspacesGuide": {
