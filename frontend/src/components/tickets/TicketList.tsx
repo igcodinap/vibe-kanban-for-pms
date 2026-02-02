@@ -8,6 +8,7 @@ import {
 import type { GeneratedTicket, TicketPriority } from 'shared/types';
 import { TicketCard } from './TicketCard';
 import { PrimaryButton } from '@/components/ui-new/primitives/PrimaryButton';
+import { PushToIntegration } from '@/components/integrations';
 
 interface TicketListProps {
   tickets: GeneratedTicket[];
@@ -15,7 +16,9 @@ interface TicketListProps {
   onDelete?: (ticketId: string) => void;
   onPriorityChange?: (ticketId: string, priority: TicketPriority) => void;
   onAddTicket?: () => void;
-  onPushToIntegration?: (ticketIds: string[]) => void;
+  onTicketsPushed?: (
+    results: { ticketId: string; success: boolean; externalUrl?: string }[]
+  ) => void;
   onExport?: (format: 'markdown' | 'json') => void;
   className?: string;
 }
@@ -26,11 +29,12 @@ export function TicketList({
   onDelete,
   onPriorityChange,
   onAddTicket,
-  onPushToIntegration,
+  onTicketsPushed,
   onExport,
   className,
 }: TicketListProps) {
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const [showPushModal, setShowPushModal] = useState(false);
 
   const handleSelect = (ticketId: string) => {
     setSelectedIds((prev) => {
@@ -77,10 +81,10 @@ export function TicketList({
         </div>
 
         <div className="flex items-center gap-half">
-          {selectedCount > 0 && onPushToIntegration && (
+          {selectedCount > 0 && (
             <PrimaryButton
               variant="secondary"
-              onClick={() => onPushToIntegration(Array.from(selectedIds))}
+              onClick={() => setShowPushModal(true)}
               actionIcon={UploadSimpleIcon}
             >
               Push {selectedCount} to Jira/Linear
@@ -159,6 +163,18 @@ export function TicketList({
             ))}
           </div>
         </div>
+      )}
+
+      {/* Push to Integration Modal */}
+      {showPushModal && (
+        <PushToIntegration
+          tickets={tickets.filter((t) => selectedIds.has(t.id))}
+          onPushComplete={(results) => {
+            setSelectedIds(new Set());
+            onTicketsPushed?.(results);
+          }}
+          onClose={() => setShowPushModal(false)}
+        />
       )}
     </div>
   );
