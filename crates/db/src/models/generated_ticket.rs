@@ -36,6 +36,7 @@ pub struct GeneratedTicket {
     pub description: String,
     pub priority: TicketPriority,
     /// JSON array of label strings stored as TEXT
+    #[ts(as = "Vec<String>")]
     pub labels: sqlx::types::Json<Vec<String>>,
     pub status: TicketStatus,
     pub external_id: Option<String>,

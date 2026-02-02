@@ -25,6 +25,7 @@ pub struct Integration {
     #[ts(skip)]
     pub credentials: String,
     /// Field mappings configuration stored as JSON
+    #[ts(as = "Value")]
     pub field_mappings: sqlx::types::Json<Value>,
     #[ts(type = "Date")]
     pub created_at: DateTime<Utc>,

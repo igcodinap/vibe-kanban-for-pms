@@ -1,0 +1,50 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO integrations (id, provider, project_key, credentials, field_mappings)\n               VALUES ($1, $2, $3, $4, $5)\n               RETURNING id AS \"id!: Uuid\",\n                         provider AS \"provider!: IntegrationProvider\",\n                         project_key,\n                         credentials,\n                         field_mappings AS \"field_mappings!: sqlx::types::Json<Value>\",\n                         created_at AS \"created_at!: DateTime<Utc>\"",
+  "describe": {
+    "columns": [
+      {
+        "name": "id!: Uuid",
+        "ordinal": 0,
+        "type_info": "Text"
+      },
+      {
+        "name": "provider!: IntegrationProvider",
+        "ordinal": 1,
+        "type_info": "Text"
+      },
+      {
+        "name": "project_key",
+        "ordinal": 2,
+        "type_info": "Text"
+      },
+      {
+        "name": "credentials",
+        "ordinal": 3,
+        "type_info": "Text"
+      },
+      {
+        "name": "field_mappings!: sqlx::types::Json<Value>",
+        "ordinal": 4,
+        "type_info": "Text"
+      },
+      {
+        "name": "created_at!: DateTime<Utc>",
+        "ordinal": 5,
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Right": 5
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "2363b7464f3952b86058979d1866126295fd3e0590dd5ba67a9a2ba45fa901eb"
+}
