@@ -73,9 +73,9 @@ export function IntegrationSelector({
   return (
     <div className={cn('space-y-base', className)}>
       <div>
-        <h2 className="text-base font-medium text-high">Push to Integration</h2>
+        <h2 className="text-base font-medium text-high">Share with Your Team</h2>
         <p className="text-sm text-low mt-half">
-          Connect to Jira or Linear to push your generated tickets directly.
+          Connect to Jira or Linear to create user stories directly in your backlog.
         </p>
       </div>
 

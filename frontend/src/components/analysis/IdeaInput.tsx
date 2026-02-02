@@ -29,20 +29,20 @@ export function IdeaInput({ onSubmit, isLoading, className }: IdeaInputProps) {
     <div className={cn('space-y-base', className)}>
       <div className="flex items-center gap-half text-brand">
         <LightbulbIcon className="size-icon-base" weight="duotone" />
-        <span className="text-sm font-medium">Starting with a rough idea</span>
+        <span className="text-sm font-medium">Define a new feature or initiative</span>
       </div>
 
       <div className="space-y-base">
         <div className="space-y-half">
           <label htmlFor="session-title" className="text-sm font-medium text-normal">
-            Session Title (optional)
+            Initiative Name (optional)
           </label>
           <input
             id="session-title"
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            placeholder="e.g., User Dashboard Redesign"
+            placeholder="e.g., Customer Onboarding Improvements"
             className="w-full px-base py-half bg-secondary rounded-sm border border-primary text-base text-normal placeholder:text-low focus:outline-none focus:ring-1 focus:ring-brand"
             disabled={isLoading}
           />
@@ -50,14 +50,14 @@ export function IdeaInput({ onSubmit, isLoading, className }: IdeaInputProps) {
 
         <div className="space-y-half">
           <label htmlFor="idea-input" className="text-sm font-medium text-normal">
-            Describe your idea
+            What business problem are you solving?
           </label>
           <textarea
             id="idea-input"
             value={idea}
             onChange={(e) => setIdea(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="Tell me about the feature you're thinking about. Don't worry about being too detailed - I'll ask clarifying questions to help flesh it out..."
+            placeholder="Describe the user need, business goal, or problem you want to address. I'll help you clarify scope, define acceptance criteria, and break it into actionable tickets..."
             rows={6}
             className="w-full px-base py-base bg-secondary rounded-sm border border-primary text-base text-normal placeholder:text-low focus:outline-none focus:ring-1 focus:ring-brand resize-none"
             disabled={isLoading}
@@ -73,7 +73,7 @@ export function IdeaInput({ onSubmit, isLoading, className }: IdeaInputProps) {
             disabled={!idea.trim() || isLoading}
             actionIcon={isLoading ? 'spinner' : ArrowRightIcon}
           >
-            {isLoading ? 'Starting analysis...' : 'Start Analysis'}
+            {isLoading ? 'Starting...' : 'Define Requirements'}
           </PrimaryButton>
         </div>
       </div>

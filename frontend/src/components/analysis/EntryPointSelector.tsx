@@ -16,23 +16,23 @@ interface EntryPointOption {
 const entryPointOptions: EntryPointOption[] = [
   {
     type: 'idea',
-    title: 'Rough Idea',
+    title: 'Feature Idea',
     description:
-      'Start with a basic concept or feature idea. I\'ll ask questions to help clarify and expand it.',
+      'Start with a concept or business need. I\'ll guide you through defining user value, scope, and acceptance criteria.',
     icon: LightbulbIcon,
   },
   {
     type: 'brief',
-    title: 'Written Brief',
+    title: 'Product Brief',
     description:
-      'Already have a PRD, spec, or notes? Paste or upload it and I\'ll analyze the requirements.',
+      'Have a PRD, spec, or stakeholder notes? I\'ll extract requirements, identify gaps, and structure user stories.',
     icon: FileTextIcon,
   },
   {
     type: 'codebase',
-    title: 'Connected Codebase',
+    title: 'Technical Context',
     description:
-      'Optional: Link a repository for technical context. I can reference existing code patterns.',
+      'Optional: Connect a repository so I can suggest realistic scope based on existing architecture.',
     icon: CodeIcon,
   },
 ];
@@ -52,10 +52,10 @@ export function EntryPointSelector({
     <div className={cn('space-y-base', className)}>
       <div className="space-y-half">
         <h2 className="text-lg font-medium text-high">
-          How would you like to start?
+          What are you working on?
         </h2>
         <p className="text-sm text-low">
-          Choose an entry point based on what you have ready.
+          I'll help you define requirements, create user stories, and generate tickets for your team.
         </p>
       </div>
 

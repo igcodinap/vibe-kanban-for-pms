@@ -49,15 +49,15 @@ export function AnalyzeLanding() {
               className="flex items-center gap-half text-sm text-low hover:text-normal"
             >
               <ArrowLeftIcon className="size-icon-xs" />
-              Back to entry options
+              Back to options
             </button>
           ) : (
             <div>
               <h1 className="text-lg font-semibold text-high">
-                Feature Analysis
+                Product Requirements
               </h1>
               <p className="text-sm text-low mt-half">
-                Analyze features and generate implementation plans for your team.
+                Define features, create user stories, and generate tickets for your development team.
               </p>
             </div>
           )}

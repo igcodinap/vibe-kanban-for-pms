@@ -83,7 +83,7 @@ export function TicketEditor({
       <div className="w-full max-w-lg bg-primary rounded-sm border border-primary shadow-lg">
         {/* Header */}
         <div className="flex items-center justify-between p-base border-b border-primary">
-          <h2 className="text-base font-medium text-high">Edit Ticket</h2>
+          <h2 className="text-base font-medium text-high">Edit User Story</h2>
           <button
             onClick={onClose}
             className="flex items-center justify-center size-6 rounded-sm hover:bg-secondary text-low hover:text-normal"

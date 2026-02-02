@@ -187,10 +187,10 @@ export function AnalyzeSession() {
             </h1>
             <p className="text-xs text-low">
               {currentSession.entry_type === 'idea'
-                ? 'From idea'
+                ? 'Feature definition'
                 : currentSession.entry_type === 'brief'
-                  ? 'From brief'
-                  : 'With codebase'}{' '}
+                  ? 'From product brief'
+                  : 'With technical context'}{' '}
               • {new Date(currentSession.created_at).toLocaleDateString()}
             </p>
           </div>
@@ -199,20 +199,20 @@ export function AnalyzeSession() {
           <div className="flex items-center gap-half bg-secondary rounded-sm p-half">
             <ViewModeButton
               icon={ListChecksIcon}
-              label="Guided"
+              label="Discovery"
               isActive={viewMode === 'guided'}
               onClick={() => setViewMode('guided')}
             />
             <ViewModeButton
               icon={ChatCircleIcon}
-              label="Chat"
+              label="Refine"
               isActive={viewMode === 'chat'}
               onClick={() => setViewMode('chat')}
               badge={messages.length > 0 ? messages.length : undefined}
             />
             <ViewModeButton
               icon={ListChecksIcon}
-              label="Tickets"
+              label="Stories"
               isActive={viewMode === 'tickets'}
               onClick={() => setViewMode('tickets')}
               badge={tickets.length > 0 ? tickets.length : undefined}
@@ -237,7 +237,7 @@ export function AnalyzeSession() {
             <div className="h-full overflow-auto p-base">
               <div className="mb-base p-base bg-secondary rounded-sm">
                 <h3 className="text-sm font-medium text-normal mb-half">
-                  Initial Input
+                  Problem Statement
                 </h3>
                 <p className="text-sm text-low whitespace-pre-wrap">
                   {currentSession.initial_input}
@@ -258,7 +258,7 @@ export function AnalyzeSession() {
               onSendMessage={handleSendMessage}
               phase="freeform"
               isLoading={isSending}
-              placeholder="Ask questions, refine the analysis, or request ticket generation..."
+              placeholder="Clarify requirements, explore edge cases, or ask to generate user stories..."
             />
           )}
 

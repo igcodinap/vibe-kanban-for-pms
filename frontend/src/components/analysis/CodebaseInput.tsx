@@ -49,7 +49,7 @@ export function CodebaseInput({
       <div className="flex items-center gap-half text-brand">
         <CodeIcon className="size-icon-base" weight="duotone" />
         <span className="text-sm font-medium">
-          Analysis with codebase context
+          Requirements with technical context
         </span>
       </div>
 
@@ -59,14 +59,14 @@ export function CodebaseInput({
             htmlFor="session-title"
             className="text-sm font-medium text-normal"
           >
-            Session Title (optional)
+            Initiative Name (optional)
           </label>
           <input
             id="session-title"
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            placeholder="e.g., Auth System Enhancement"
+            placeholder="e.g., Checkout Flow Optimization"
             className="w-full px-base py-half bg-secondary rounded-sm border border-primary text-base text-normal placeholder:text-low focus:outline-none focus:ring-1 focus:ring-brand"
             disabled={isLoading}
           />
@@ -77,7 +77,7 @@ export function CodebaseInput({
             htmlFor="repo-path"
             className="text-sm font-medium text-normal"
           >
-            Repository Path (optional)
+            Related Codebase (optional)
           </label>
           <div className="relative">
             <FolderOpenIcon className="absolute left-base top-1/2 -translate-y-1/2 size-icon-sm text-low" />
@@ -102,8 +102,7 @@ export function CodebaseInput({
             )}
           </div>
           <p className="text-xs text-low">
-            Point to a local repository to include technical context in the
-            analysis. This is optional.
+            Connect to help estimate complexity and identify integration points for your dev team.
           </p>
         </div>
 
@@ -112,13 +111,13 @@ export function CodebaseInput({
             htmlFor="idea-input"
             className="text-sm font-medium text-normal"
           >
-            What do you want to analyze?
+            What feature or improvement are you planning?
           </label>
           <textarea
             id="idea-input"
             value={idea}
             onChange={(e) => setIdea(e.target.value)}
-            placeholder="Describe the feature or enhancement you're considering. I'll reference the connected codebase to provide technical context..."
+            placeholder="Describe the user need or business goal. I'll help define requirements and suggest how it might fit with the existing system..."
             rows={6}
             className="w-full px-base py-base bg-secondary rounded-sm border border-primary text-base text-normal placeholder:text-low focus:outline-none focus:ring-1 focus:ring-brand resize-none"
             disabled={isLoading}
@@ -127,10 +126,9 @@ export function CodebaseInput({
 
         <div className="p-base bg-panel rounded-sm border border-primary">
           <p className="text-xs text-low">
-            <strong className="text-normal">Note:</strong> Technical suggestions
-            from codebase analysis are AI-generated and should be reviewed by
-            your development team. Use them as discussion starters, not final
-            specifications.
+            <strong className="text-normal">For discussion with your team:</strong> Technical
+            context from codebase analysis is AI-generated. Share these insights with your
+            developers to validate feasibility and refine estimates together.
           </p>
         </div>
 
@@ -140,7 +138,7 @@ export function CodebaseInput({
             disabled={!idea.trim() || isLoading}
             actionIcon={isLoading ? 'spinner' : ArrowRightIcon}
           >
-            {isLoading ? 'Starting analysis...' : 'Start Analysis'}
+            {isLoading ? 'Starting...' : 'Define Requirements'}
           </PrimaryButton>
         </div>
       </div>

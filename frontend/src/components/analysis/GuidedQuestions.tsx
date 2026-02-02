@@ -65,9 +65,9 @@ export function GuidedQuestions({
       {/* Progress */}
       <div className="space-y-half">
         <div className="flex items-center justify-between text-xs text-low">
-          <span>Guided Analysis</span>
+          <span>Requirements Discovery</span>
           <span>
-            {answeredCount} of {questions.length} answered
+            {answeredCount} of {questions.length} defined
           </span>
         </div>
         <div className="h-1 bg-secondary rounded-full overflow-hidden">
@@ -111,7 +111,7 @@ export function GuidedQuestions({
               onClick={onSkip}
               className="px-base py-half text-sm text-low hover:text-normal"
             >
-              Skip to free-form
+              Skip to discussion
             </button>
           )}
         </div>
@@ -123,56 +123,56 @@ export function GuidedQuestions({
             isLoading ? 'spinner' : isLastQuestion ? CheckIcon : ArrowRightIcon
           }
         >
-          {isLastQuestion ? 'Complete Analysis' : 'Next Question'}
+          {isLastQuestion ? 'Generate User Stories' : 'Next'}
         </PrimaryButton>
       </div>
     </div>
   );
 }
 
-// Default guided questions for feature analysis
+// Default guided questions for PM feature analysis
 export const defaultFeatureQuestions: Question[] = [
   {
     id: 'problem',
-    text: 'What problem does this feature solve for users?',
+    text: 'What user problem or business need does this address?',
     type: 'text',
-    hint: 'Focus on the user pain point or need, not the solution.',
+    hint: 'Focus on the "why" - the pain point, opportunity, or goal driving this initiative.',
   },
   {
     id: 'users',
-    text: 'Who are the primary users of this feature?',
+    text: 'Who are the target users and stakeholders?',
     type: 'text',
-    hint: 'Be specific about user roles, segments, or personas.',
+    hint: 'Describe user personas, roles, or segments. Include internal stakeholders if relevant.',
   },
   {
     id: 'success',
-    text: 'How will you measure if this feature is successful?',
+    text: 'How will you measure success?',
     type: 'text',
-    hint: 'Think about metrics, KPIs, or qualitative indicators.',
+    hint: 'Define KPIs, OKRs, or qualitative outcomes. What does "done well" look like?',
   },
   {
     id: 'scope',
-    text: 'What is the minimum viable scope for the first version?',
+    text: 'What is the MVP scope?',
     type: 'text',
-    hint: 'Focus on must-haves vs nice-to-haves.',
+    hint: 'List must-have capabilities for v1. What can wait for later iterations?',
   },
   {
     id: 'constraints',
-    text: 'Are there any technical or business constraints to consider?',
+    text: 'What constraints should we consider?',
     type: 'multi-choice',
     options: [
-      'Timeline/deadline pressure',
-      'Budget limitations',
-      'Technical debt concerns',
-      'Third-party dependencies',
-      'Compliance/regulatory requirements',
+      'Fixed deadline or launch date',
+      'Limited engineering resources',
+      'Dependencies on other teams',
+      'Compliance or legal requirements',
+      'Budget constraints',
       'No major constraints',
     ],
   },
   {
     id: 'risks',
-    text: 'What are the biggest risks or unknowns?',
+    text: 'What are the key risks or open questions?',
     type: 'text',
-    hint: 'Consider technical, business, and user adoption risks.',
+    hint: 'Consider user adoption, technical feasibility, market timing, or resource risks.',
   },
 ];

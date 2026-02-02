@@ -113,8 +113,8 @@ export function PushToIntegration({
         {/* Header */}
         <div className="flex items-center justify-between p-base border-b border-primary shrink-0">
           <h2 className="text-base font-medium text-high">
-            Push {tickets.length} Ticket{tickets.length !== 1 ? 's' : ''} to
-            Integration
+            Create {tickets.length} User Stor{tickets.length !== 1 ? 'ies' : 'y'} in
+            Backlog
           </h2>
           <button
             onClick={onClose}

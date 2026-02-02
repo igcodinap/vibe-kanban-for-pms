@@ -58,7 +58,7 @@ export function ChatInterface({
       <div className="flex-1 overflow-auto p-base space-y-base">
         {messages.length === 0 ? (
           <div className="text-center text-low text-sm py-double">
-            <p>Start the conversation by typing a message below.</p>
+            <p>Refine requirements, ask clarifying questions, or request user story generation.</p>
           </div>
         ) : (
           messages.map((msg) => (

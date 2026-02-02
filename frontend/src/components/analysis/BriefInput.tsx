@@ -75,20 +75,20 @@ export function BriefInput({ onSubmit, isLoading, className }: BriefInputProps) 
     <div className={cn('space-y-base', className)}>
       <div className="flex items-center gap-half text-brand">
         <FileTextIcon className="size-icon-base" weight="duotone" />
-        <span className="text-sm font-medium">Analyzing a written brief</span>
+        <span className="text-sm font-medium">Extract requirements from existing documentation</span>
       </div>
 
       <div className="space-y-base">
         <div className="space-y-half">
           <label htmlFor="session-title" className="text-sm font-medium text-normal">
-            Session Title (optional)
+            Initiative Name (optional)
           </label>
           <input
             id="session-title"
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            placeholder="e.g., Q1 Feature Spec Review"
+            placeholder="e.g., Q1 Mobile App Launch"
             className="w-full px-base py-half bg-secondary rounded-sm border border-primary text-base text-normal placeholder:text-low focus:outline-none focus:ring-1 focus:ring-brand"
             disabled={isLoading}
           />
@@ -97,7 +97,7 @@ export function BriefInput({ onSubmit, isLoading, className }: BriefInputProps) 
         <div className="space-y-half">
           <div className="flex items-center justify-between">
             <label htmlFor="brief-input" className="text-sm font-medium text-normal">
-              Brief Content
+              Product Brief or Requirements Document
             </label>
             <div className="flex items-center gap-half">
               {fileName && (
@@ -135,13 +135,13 @@ export function BriefInput({ onSubmit, isLoading, className }: BriefInputProps) 
             }}
             onDrop={handleDrop}
             onDragOver={handleDragOver}
-            placeholder="Paste your PRD, spec, or feature brief here. You can also drag & drop a .txt or .md file..."
+            placeholder="Paste your PRD, stakeholder notes, meeting summary, or requirements document. I'll identify user stories, acceptance criteria, and potential gaps..."
             rows={12}
             className="w-full px-base py-base bg-secondary rounded-sm border border-primary text-base text-normal placeholder:text-low focus:outline-none focus:ring-1 focus:ring-brand resize-none font-mono text-sm"
             disabled={isLoading}
           />
           <p className="text-xs text-low">
-            Supports plain text, Markdown, and basic formatting.
+            Supports PRDs, user research notes, stakeholder emails, or any product documentation.
           </p>
         </div>
 
@@ -151,7 +151,7 @@ export function BriefInput({ onSubmit, isLoading, className }: BriefInputProps) 
             disabled={!brief.trim() || isLoading}
             actionIcon={isLoading ? 'spinner' : ArrowRightIcon}
           >
-            {isLoading ? 'Analyzing...' : 'Analyze Brief'}
+            {isLoading ? 'Analyzing...' : 'Extract Requirements'}
           </PrimaryButton>
         </div>
       </div>

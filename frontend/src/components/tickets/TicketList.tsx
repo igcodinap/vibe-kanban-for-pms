@@ -68,7 +68,7 @@ export function TicketList({
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-base">
           <h2 className="text-base font-medium text-high">
-            Generated Tickets ({tickets.length})
+            User Stories & Tasks ({tickets.length})
           </h2>
           {tickets.length > 0 && (
             <button
@@ -107,7 +107,7 @@ export function TicketList({
               className="flex items-center gap-half px-base py-half text-sm text-brand hover:text-brand-hover"
             >
               <PlusIcon className="size-icon-xs" />
-              Add Ticket
+              Add Story
             </button>
           )}
         </div>
@@ -117,8 +117,8 @@ export function TicketList({
       {tickets.length === 0 && (
         <div className="text-center py-double border border-dashed border-primary rounded-sm">
           <p className="text-sm text-low">
-            No tickets generated yet. Complete the analysis to generate
-            implementation tickets.
+            No user stories yet. Complete the requirements discovery to generate
+            stories and acceptance criteria.
           </p>
         </div>
       )}
