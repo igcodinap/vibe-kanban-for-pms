@@ -262,39 +262,39 @@
   "workspacesGuide": {
     "welcome": {
       "title": "Welcome",
-      "content": "Welcome to Workspaces, a redesigned UI for Vibe Kanban. We're rolling this out to select users for early feedback. Share your thoughts anytime using the feedback icon in the navbar."
+      "content": "Welcome to Vibe Kanban for Product Managers. This tool helps you transform feature ideas into well-defined user stories with clear acceptance criteria, ready to share with your development team."
     },
-    "commandBar": {
-      "title": "Command Bar",
-      "content": "The command bar is your central hub for navigation. Open it with CMD+K to search and access every action available in a workspace."
+    "discovery": {
+      "title": "Discovery Phase",
+      "content": "Start with a rough idea, a written brief, or connect to an existing codebase. The AI will guide you through targeted questions about user needs, business value, KPIs, and MVP scope to fully understand your feature."
     },
-    "contextBar": {
-      "title": "Context Bar",
-      "content": "The context bar lets you switch between panes quickly. Drag it wherever works best for you."
+    "refine": {
+      "title": "Refine Requirements",
+      "content": "Chat freely with the AI to explore edge cases, clarify stakeholder needs, and define success metrics. The conversation adapts to your context and helps identify gaps in your requirements."
     },
-    "sidebar": {
-      "title": "Workspace Sidebar",
-      "content": "See the status of all your workspaces at a glance. Notifications highlight which ones need attention. Archive merged workspaces to keep your sidebar clean."
+    "stories": {
+      "title": "User Stories",
+      "content": "Generate comprehensive user stories with acceptance criteria, edge cases, and priority levels. Edit, reorganize, and refine stories before sharing with your team."
     },
-    "multiRepo": {
-      "title": "Multi-Repo Support",
-      "content": "Add multiple repos to a single workspace. Reference code from one repo while working in another, or implement changes across several repos at once."
+    "integrations": {
+      "title": "Connect Jira or Linear",
+      "content": "Push your user stories directly to Jira or Linear. Go to the Stories tab, select the stories you want to share, and click 'Share with Your Team'. You'll be prompted to connect your project management tool if you haven't already."
+    },
+    "jiraSetup": {
+      "title": "Jira Setup",
+      "content": "To connect Jira: 1) Enter your Atlassian URL (e.g., your-company.atlassian.net), 2) Enter your Atlassian account email, 3) Generate an API token at id.atlassian.com/manage-profile/security/api-tokens, and 4) Enter your Jira project key (e.g., PROJ)."
+    },
+    "linearSetup": {
+      "title": "Linear Setup",
+      "content": "To connect Linear: 1) Generate an API key at linear.app/settings/api, and 2) Enter your team key (the prefix in issue IDs like ENG-123). That's it - Linear setup is simpler since it uses a single API key."
+    },
+    "export": {
+      "title": "Export & Share",
+      "content": "Export your analysis and user stories as Markdown or PDF to share with tech leads, stakeholders, or include in product documentation. Perfect for async reviews and sign-offs."
     },
     "sessions": {
-      "title": "Multiple Sessions",
-      "content": "Create multiple agent conversation sessions within a single workspace, including sessions with different agents. This helps you work around conversation limits or spin up review agents in separate threads."
-    },
-    "preview": {
-      "title": "Preview Changes",
-      "content": "Preview your work in a built-in browser without switching contexts. Test across desktop, mobile, and custom viewport sizes."
-    },
-    "diffs": {
-      "title": "Diffs and Comments",
-      "content": "The redesigned diffs panel includes a file tree of your changes. Comment directly on diffs to give feedback to the agent, and view GitHub comments when your workspace is linked to a PR."
-    },
-    "classicUi": {
-      "title": "Return to Classic UI",
-      "content": "Click the exit icon on the left side of the navbar to return to the classic kanban board. To disable the new UI entirely, update the \"Enable Workspaces Beta\" option under \"Beta Features\" in settings."
+      "title": "Analysis Sessions",
+      "content": "Each analysis session captures your entire discovery process - questions, insights, and generated stories. Return to any session to continue refining or generate additional stories as requirements evolve."
     }
   },
   "logs": {
