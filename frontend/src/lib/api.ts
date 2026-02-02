@@ -92,6 +92,18 @@ import {
   CreateWorkspaceFromPrBody,
   CreateWorkspaceFromPrResponse,
   CreateFromPrError,
+  // PM Tool types
+  AnalysisSession,
+  CreateAnalysisSession,
+  UpdateAnalysisSession,
+  SessionMessage,
+  CreateSessionMessage,
+  GeneratedTicket,
+  CreateGeneratedTicket,
+  UpdateGeneratedTicket,
+  IntegrationPublic,
+  CreateIntegration,
+  IntegrationProvider,
 } from 'shared/types';
 import type { WorkspaceWithSession } from '@/types/attempt';
 import { createWorkspaceWithSession } from '@/types/attempt';
@@ -1355,5 +1367,193 @@ export const queueApi = {
   getStatus: async (sessionId: string): Promise<QueueStatus> => {
     const response = await makeRequest(`/api/sessions/${sessionId}/queue`);
     return handleApiResponse<QueueStatus>(response);
+  },
+};
+
+// ============================================
+// PM Tool APIs - Analysis Sessions & Tickets
+// ============================================
+
+/**
+ * Analysis Sessions API - For PM feature analysis workflow
+ */
+export const analysisSessionsApi = {
+  /**
+   * List all analysis sessions
+   */
+  list: async (): Promise<AnalysisSession[]> => {
+    const response = await makeRequest('/api/analysis-sessions');
+    return handleApiResponse<AnalysisSession[]>(response);
+  },
+
+  /**
+   * Get a single analysis session by ID
+   */
+  get: async (sessionId: string): Promise<AnalysisSession> => {
+    const response = await makeRequest(`/api/analysis-sessions/${sessionId}`);
+    return handleApiResponse<AnalysisSession>(response);
+  },
+
+  /**
+   * Create a new analysis session
+   */
+  create: async (data: CreateAnalysisSession): Promise<AnalysisSession> => {
+    const response = await makeRequest('/api/analysis-sessions', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    });
+    return handleApiResponse<AnalysisSession>(response);
+  },
+
+  /**
+   * Update an existing analysis session
+   */
+  update: async (
+    sessionId: string,
+    data: UpdateAnalysisSession
+  ): Promise<AnalysisSession> => {
+    const response = await makeRequest(`/api/analysis-sessions/${sessionId}`, {
+      method: 'PUT',
+      body: JSON.stringify(data),
+    });
+    return handleApiResponse<AnalysisSession>(response);
+  },
+
+  /**
+   * Delete an analysis session
+   */
+  delete: async (sessionId: string): Promise<void> => {
+    const response = await makeRequest(`/api/analysis-sessions/${sessionId}`, {
+      method: 'DELETE',
+    });
+    return handleApiResponse<void>(response);
+  },
+
+  /**
+   * Get all messages for a session
+   */
+  getMessages: async (sessionId: string): Promise<SessionMessage[]> => {
+    const response = await makeRequest(
+      `/api/analysis-sessions/${sessionId}/messages`
+    );
+    return handleApiResponse<SessionMessage[]>(response);
+  },
+
+  /**
+   * Create a new message in a session
+   */
+  createMessage: async (
+    sessionId: string,
+    data: Omit<CreateSessionMessage, 'session_id'>
+  ): Promise<SessionMessage> => {
+    const response = await makeRequest(
+      `/api/analysis-sessions/${sessionId}/messages`,
+      {
+        method: 'POST',
+        body: JSON.stringify({ ...data, session_id: sessionId }),
+      }
+    );
+    return handleApiResponse<SessionMessage>(response);
+  },
+
+  /**
+   * Get all generated tickets for a session
+   */
+  getTickets: async (sessionId: string): Promise<GeneratedTicket[]> => {
+    const response = await makeRequest(
+      `/api/analysis-sessions/${sessionId}/tickets`
+    );
+    return handleApiResponse<GeneratedTicket[]>(response);
+  },
+};
+
+/**
+ * Generated Tickets API - For managing tickets before pushing to Jira/Linear
+ */
+export const generatedTicketsApi = {
+  /**
+   * Create a new generated ticket
+   */
+  create: async (data: CreateGeneratedTicket): Promise<GeneratedTicket> => {
+    const response = await makeRequest('/api/generated-tickets', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    });
+    return handleApiResponse<GeneratedTicket>(response);
+  },
+
+  /**
+   * Get a single ticket by ID
+   */
+  get: async (ticketId: string): Promise<GeneratedTicket> => {
+    const response = await makeRequest(`/api/generated-tickets/${ticketId}`);
+    return handleApiResponse<GeneratedTicket>(response);
+  },
+
+  /**
+   * Update an existing ticket
+   */
+  update: async (
+    ticketId: string,
+    data: UpdateGeneratedTicket
+  ): Promise<GeneratedTicket> => {
+    const response = await makeRequest(`/api/generated-tickets/${ticketId}`, {
+      method: 'PUT',
+      body: JSON.stringify(data),
+    });
+    return handleApiResponse<GeneratedTicket>(response);
+  },
+
+  /**
+   * Delete a ticket
+   */
+  delete: async (ticketId: string): Promise<void> => {
+    const response = await makeRequest(`/api/generated-tickets/${ticketId}`, {
+      method: 'DELETE',
+    });
+    return handleApiResponse<void>(response);
+  },
+};
+
+/**
+ * Integrations API - For Jira/Linear connections
+ */
+export const integrationsApi = {
+  /**
+   * List all integrations (with optional provider filter)
+   */
+  list: async (provider?: IntegrationProvider): Promise<IntegrationPublic[]> => {
+    const params = provider ? `?provider=${provider}` : '';
+    const response = await makeRequest(`/api/integrations${params}`);
+    return handleApiResponse<IntegrationPublic[]>(response);
+  },
+
+  /**
+   * Get a single integration by ID
+   */
+  get: async (integrationId: string): Promise<IntegrationPublic> => {
+    const response = await makeRequest(`/api/integrations/${integrationId}`);
+    return handleApiResponse<IntegrationPublic>(response);
+  },
+
+  /**
+   * Create a new integration
+   */
+  create: async (data: CreateIntegration): Promise<IntegrationPublic> => {
+    const response = await makeRequest('/api/integrations', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    });
+    return handleApiResponse<IntegrationPublic>(response);
+  },
+
+  /**
+   * Delete an integration
+   */
+  delete: async (integrationId: string): Promise<void> => {
+    const response = await makeRequest(`/api/integrations/${integrationId}`, {
+      method: 'DELETE',
+    });
+    return handleApiResponse<void>(response);
   },
 };
