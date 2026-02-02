@@ -98,6 +98,7 @@ import {
   UpdateAnalysisSession,
   SessionMessage,
   CreateSessionMessage,
+  MessagePhase,
   GeneratedTicket,
   CreateGeneratedTicket,
   UpdateGeneratedTicket,
@@ -1555,5 +1556,81 @@ export const integrationsApi = {
       method: 'DELETE',
     });
     return handleApiResponse<void>(response);
+  },
+};
+
+// ============================================
+// Analysis AI API - For AI-powered analysis
+// ============================================
+
+export interface AnalyzeRequest {
+  content: string;
+  phase: MessagePhase;
+  guided_context?: string;
+}
+
+export interface AnalyzeResponse {
+  message: SessionMessage;
+  generated_tickets: GeneratedTicket[];
+}
+
+/**
+ * Analysis AI API - For AI-powered requirements analysis
+ */
+export const analysisAiApi = {
+  /**
+   * Send a message for AI analysis and get response
+   */
+  analyze: async (
+    sessionId: string,
+    request: AnalyzeRequest
+  ): Promise<AnalyzeResponse> => {
+    const response = await makeRequest(
+      `/api/analysis-sessions/${sessionId}/analyze`,
+      {
+        method: 'POST',
+        body: JSON.stringify(request),
+      }
+    );
+    return handleApiResponse<AnalyzeResponse>(response);
+  },
+};
+
+// ============================================
+// Integration Push API - For pushing to Jira/Linear
+// ============================================
+
+export interface PushTicketsRequest {
+  integration_id: string;
+  ticket_ids: string[];
+}
+
+export interface PushTicketResult {
+  ticket_id: string;
+  success: boolean;
+  external_id?: string;
+  external_url?: string;
+  error?: string;
+}
+
+export interface PushTicketsResponse {
+  results: PushTicketResult[];
+  success_count: number;
+  error_count: number;
+}
+
+/**
+ * Integration Push API - For pushing tickets to Jira/Linear
+ */
+export const integrationPushApi = {
+  /**
+   * Push tickets to an integration
+   */
+  push: async (request: PushTicketsRequest): Promise<PushTicketsResponse> => {
+    const response = await makeRequest('/api/integrations/push', {
+      method: 'POST',
+      body: JSON.stringify(request),
+    });
+    return handleApiResponse<PushTicketsResponse>(response);
   },
 };

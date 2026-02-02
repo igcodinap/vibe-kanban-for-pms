@@ -11,11 +11,10 @@ import type {
   SessionMessage,
   GeneratedTicket,
   CreateAnalysisSession,
-  CreateSessionMessage,
   MessagePhase,
   UpdateGeneratedTicket,
 } from 'shared/types';
-import { analysisSessionsApi, generatedTicketsApi } from '@/lib/api';
+import { analysisSessionsApi, generatedTicketsApi, analysisAiApi } from '@/lib/api';
 
 interface AnalysisContextType {
   // Session state
@@ -33,7 +32,7 @@ interface AnalysisContextType {
   clearSession: () => void;
 
   // Message actions
-  sendMessage: (content: string, phase: MessagePhase) => Promise<SessionMessage>;
+  sendMessage: (content: string, phase: MessagePhase, guidedContext?: string) => Promise<SessionMessage>;
 
   // Ticket actions
   loadTickets: () => Promise<void>;
@@ -112,21 +111,25 @@ export function AnalysisProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const sendMessage = useCallback(
-    async (content: string, phase: MessagePhase) => {
+    async (content: string, phase: MessagePhase, guidedContext?: string) => {
       if (!currentSession) throw new Error('No active session');
 
-      const messageData: CreateSessionMessage = {
-        session_id: currentSession.id,
-        role: 'user',
+      // Use AI analysis API to get response
+      const response = await analysisAiApi.analyze(currentSession.id, {
         content,
         phase,
-      };
-      const message = await analysisSessionsApi.createMessage(
-        currentSession.id,
-        messageData
-      );
-      setMessages((prev) => [...prev, message]);
-      return message;
+        guided_context: guidedContext,
+      });
+
+      // Add both user message (already saved by backend) and AI response
+      setMessages((prev) => [...prev, response.message]);
+
+      // If tickets were generated, add them
+      if (response.generated_tickets.length > 0) {
+        setTickets((prev) => [...prev, ...response.generated_tickets]);
+      }
+
+      return response.message;
     },
     [currentSession]
   );

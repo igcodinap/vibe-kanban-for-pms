@@ -11,6 +11,7 @@ import type { GeneratedTicket, IntegrationPublic, IntegrationProvider } from 'sh
 import { IntegrationSelector } from './IntegrationSelector';
 import { IntegrationConfig } from './IntegrationConfig';
 import { PrimaryButton } from '@/components/ui-new/primitives/PrimaryButton';
+import { integrationPushApi } from '@/lib/api';
 
 interface PushToIntegrationProps {
   tickets: GeneratedTicket[];
@@ -54,49 +55,50 @@ export function PushToIntegration({
 
     setPushStatus('pushing');
 
-    // Simulate pushing tickets one by one
-    // In production, this would call the actual integration API
-    const results: { ticketId: string; success: boolean; externalUrl?: string }[] = [];
+    // Mark all tickets as pushing
+    setTicketStates((prev) =>
+      prev.map((ts) => ({ ...ts, status: 'pushing' }))
+    );
 
-    for (let i = 0; i < tickets.length; i++) {
-      const ticket = tickets[i];
+    try {
+      // Call the real API to push tickets
+      const response = await integrationPushApi.push({
+        integration_id: selectedIntegration.id,
+        ticket_ids: tickets.map((t) => t.id),
+      });
 
-      // Update state to show pushing
-      setTicketStates((prev) =>
-        prev.map((ts) =>
-          ts.ticketId === ticket.id ? { ...ts, status: 'pushing' } : ts
-        )
+      // Update state with results
+      const results = response.results.map((r) => ({
+        ticketId: r.ticket_id,
+        success: r.success,
+        externalUrl: r.external_url,
+      }));
+
+      setTicketStates(
+        response.results.map((r) => ({
+          ticketId: r.ticket_id,
+          status: r.success ? 'success' : 'error',
+          externalUrl: r.external_url,
+          error: r.error,
+        }))
       );
 
-      // Simulate API call delay
-      await new Promise((resolve) => setTimeout(resolve, 500 + Math.random() * 500));
-
-      // Simulate success (in production, would make actual API call)
-      const success = Math.random() > 0.1; // 90% success rate for demo
-      const externalUrl = success
-        ? selectedIntegration.provider === 'jira'
-          ? `https://your-company.atlassian.net/browse/${selectedIntegration.project_key}-${1000 + i}`
-          : `https://linear.app/team/${selectedIntegration.project_key}/issue/${selectedIntegration.project_key}-${1000 + i}`
-        : undefined;
-
+      setPushStatus('complete');
+      onPushComplete(results);
+    } catch (error) {
+      // Mark all as error if the API call fails completely
       setTicketStates((prev) =>
-        prev.map((ts) =>
-          ts.ticketId === ticket.id
-            ? {
-                ...ts,
-                status: success ? 'success' : 'error',
-                externalUrl,
-                error: success ? undefined : 'Failed to push ticket',
-              }
-            : ts
-        )
+        prev.map((ts) => ({
+          ...ts,
+          status: 'error',
+          error: error instanceof Error ? error.message : 'Push failed',
+        }))
       );
-
-      results.push({ ticketId: ticket.id, success, externalUrl });
+      setPushStatus('complete');
+      onPushComplete(
+        tickets.map((t) => ({ ticketId: t.id, success: false }))
+      );
     }
-
-    setPushStatus('complete');
-    onPushComplete(results);
   };
 
   const successCount = ticketStates.filter((ts) => ts.status === 'success').length;
@@ -225,8 +227,8 @@ export function PushToIntegration({
                 }
               >
                 {pushStatus === 'pushing'
-                  ? 'Pushing...'
-                  : `Push to ${selectedIntegration?.provider || 'Integration'}`}
+                  ? 'Creating...'
+                  : `Create in ${selectedIntegration?.provider || 'Backlog'}`}
               </PrimaryButton>
             </>
           )}
