@@ -33,7 +33,7 @@ pub struct GeneratedTicket {
     pub session_id: Uuid,
     pub parent_id: Option<Uuid>,
     pub title: String,
-    pub description: Option<String>,
+    pub description: String,
     pub priority: TicketPriority,
     /// JSON array of label strings stored as TEXT
     pub labels: sqlx::types::Json<Vec<String>>,
@@ -49,7 +49,7 @@ pub struct CreateGeneratedTicket {
     pub session_id: Uuid,
     pub parent_id: Option<Uuid>,
     pub title: String,
-    pub description: Option<String>,
+    pub description: String,
     pub priority: Option<TicketPriority>,
     pub labels: Option<Vec<String>>,
 }
@@ -64,6 +64,9 @@ pub struct UpdateGeneratedTicket {
     pub external_id: Option<String>,
     pub external_url: Option<String>,
 }
+
+// Note: description in UpdateGeneratedTicket is Option because it's optional to update,
+// but the underlying field in GeneratedTicket is required (NOT NULL)
 
 impl GeneratedTicket {
     pub async fn create(
@@ -161,7 +164,7 @@ impl GeneratedTicket {
             .ok_or(sqlx::Error::RowNotFound)?;
 
         let title = data.title.as_ref().unwrap_or(&existing.title);
-        let description = data.description.clone().or(existing.description);
+        let description = data.description.as_ref().unwrap_or(&existing.description);
         let priority = data.priority.as_ref().unwrap_or(&existing.priority);
         let labels = serde_json::to_string(data.labels.as_ref().unwrap_or(&existing.labels))
             .unwrap_or_else(|_| "[]".to_string());

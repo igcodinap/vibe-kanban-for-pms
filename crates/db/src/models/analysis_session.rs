@@ -32,7 +32,7 @@ pub struct AnalysisSession {
     pub id: Uuid,
     pub title: String,
     pub entry_type: EntryType,
-    pub initial_input: Option<String>,
+    pub initial_input: String,
     pub repo_path: Option<String>,
     pub status: SessionStatus,
     #[ts(type = "Date")]
@@ -45,7 +45,7 @@ pub struct AnalysisSession {
 pub struct CreateAnalysisSession {
     pub title: String,
     pub entry_type: EntryType,
-    pub initial_input: Option<String>,
+    pub initial_input: String,
     pub repo_path: Option<String>,
 }
 
