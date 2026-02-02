@@ -6,6 +6,7 @@ use tower_http::validate_request::ValidateRequestHeaderLayer;
 
 use crate::{DeploymentImpl, middleware};
 
+pub mod analysis_sessions;
 pub mod approvals;
 pub mod config;
 pub mod containers;
@@ -14,8 +15,10 @@ pub mod filesystem;
 pub mod events;
 pub mod execution_processes;
 pub mod frontend;
+pub mod generated_tickets;
 pub mod health;
 pub mod images;
+pub mod integrations;
 pub mod oauth;
 pub mod organizations;
 pub mod projects;
@@ -47,6 +50,9 @@ pub fn router(deployment: DeploymentImpl) -> IntoMakeService<Router> {
         .merge(scratch::router(&deployment))
         .merge(sessions::router(&deployment))
         .merge(terminal::router())
+        .merge(analysis_sessions::router(&deployment))
+        .merge(generated_tickets::router(&deployment))
+        .merge(integrations::router(&deployment))
         .nest("/images", images::routes())
         .layer(ValidateRequestHeaderLayer::custom(
             middleware::validate_origin,
