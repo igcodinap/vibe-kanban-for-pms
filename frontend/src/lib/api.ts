@@ -732,7 +732,7 @@ export const attemptsApi = {
     return handleApiResponse<PrCommentsResponse>(response);
   },
 
-  /** Mark all coding agent turns for a workspace as seen */
+  /** Mark all AI analysis turns for a workspace as seen */
   markSeen: async (attemptId: string): Promise<void> => {
     const response = await makeRequest(
       `/api/task-attempts/${attemptId}/mark-seen`,

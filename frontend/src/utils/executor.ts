@@ -44,7 +44,7 @@ export function getVariantOptions(
 
 /**
  * Extract ExecutorProfileId from an ExecutorAction chain.
- * Traverses the action chain to find the first coding agent request.
+ * Traverses the action chain to find the first AI analysis request.
  */
 export function extractProfileFromAction(
   action: ExecutorAction | null

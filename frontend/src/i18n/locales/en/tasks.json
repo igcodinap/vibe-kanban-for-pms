@@ -447,7 +447,7 @@
   },
   "createAttemptDialog": {
     "title": "Create Attempt",
-    "description": "Start a new attempt with a coding agent. A git worktree and task branch will be created.",
+    "description": "Start a new attempt with a AI assistant. A git worktree and task branch will be created.",
     "baseBranch": "Base branch",
     "loadingBranches": "Loading branches...",
     "selectBranch": "Select branch",
@@ -514,7 +514,7 @@
   },
   "startReviewDialog": {
     "title": "Start Review",
-    "description": "Ask the coding agent to review your changes and provide feedback.",
+    "description": "Ask the AI assistant to review your changes and provide feedback.",
     "additionalInstructions": "Additional Instructions (optional)",
     "reviewComments": "Review Comments ({{count}})",
     "includeGitContext": "Include git context",
@@ -567,15 +567,15 @@
     "taskPanel": {
       "companion": {
         "title": "Vibe Kanban Companion Point-and-Click",
-        "description": "Click any UI component in the preview window to select it precisely. The coding agent receives exact DOM selectors and component hierarchy, eliminating ambiguous feedback."
+        "description": "Click any UI component in the preview window to select it precisely. The AI assistant receives exact DOM selectors and component hierarchy, eliminating ambiguous feedback."
       },
       "installation": {
         "title": "Dev Server & Companion Installation",
-        "description": "Set a dev server command for previews, with a setup script configurable in settings. Use a coding agent to automatically install the Vibe Kanban web companion."
+        "description": "Set a dev server command for previews, with a setup script configurable in settings. Use a AI assistant to automatically install the Vibe Kanban web companion."
       },
       "codeReview": {
         "title": "Built-in Code Review",
-        "description": "Add line-specific comments directly in the diffs view with the plus icon. All feedback is collected and sent as a complete review to the coding agent."
+        "description": "Add line-specific comments directly in the diffs view with the plus icon. All feedback is collected and sent as a complete review to the AI assistant."
       },
       "pullRequest": {
         "title": "Create PR from Task",
@@ -645,8 +645,8 @@
       "andLaterProcesses_one": "and {{count}} later process",
       "andLaterProcesses_other": "and {{count}} later processes",
       "fromHistory": "from history.",
-      "codingAgentRuns_one": "{{count}} coding agent run",
-      "codingAgentRuns_other": "{{count}} coding agent runs",
+      "codingAgentRuns_one": "{{count}} AI assistant run",
+      "codingAgentRuns_other": "{{count}} AI assistant runs",
       "scriptProcesses_one": "{{count}} script process",
       "scriptProcesses_other": "{{count}} script processes",
       "setupCleanupBreakdown": "({{setup}} setup, {{cleanup}} cleanup)",

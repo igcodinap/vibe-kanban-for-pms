@@ -19,7 +19,7 @@ npm run dev
 REM Add dev server start command here...`,
       cleanup: `@echo off
 REM Add cleanup commands here...
-REM This runs after coding agent execution - only if changes were made`,
+REM This runs after AI analysis execution - only if changes were made`,
     };
   }
 }
@@ -32,7 +32,7 @@ class UnixScriptPlaceholderStrategy implements ScriptPlaceholderStrategy {
       dev: `npm run dev
 # Add dev server start command here...`,
       cleanup: `# Add cleanup commands here...
-# This runs after coding agent execution - only if changes were made`,
+# This runs after AI analysis execution - only if changes were made`,
     };
   }
 }

@@ -426,7 +426,7 @@
         "defaultWorkingDir": {
           "label": "Default Working Directory",
           "placeholder": "e.g., packages/frontend",
-          "helper": "Subdirectory relative to the repository root where the coding agent runs for single-repo workspaces. Set when the workspace is created. Leave empty to use the repository root."
+          "helper": "Subdirectory relative to the repository root where the AI analysis runs for single-repo workspaces. Set when the workspace is created. Leave empty to use the repository root."
         },
         "defaultTargetBranch": {
           "label": "Default Target Branch",
@@ -443,13 +443,13 @@
         "description": "Configure dev server, setup, cleanup, and copy files for this repository. These scripts run whenever the repository is used in any workspace.",
         "setup": {
           "label": "Setup Script",
-          "helper": "This script runs from within the worktree after it's created and before the coding agent starts. Use it for setup tasks like installing dependencies or preparing the environment.",
-          "parallelLabel": "Run setup script in parallel with coding agent",
-          "parallelHelper": "When enabled, the setup script runs simultaneously with the coding agent instead of waiting for setup to complete first."
+          "helper": "This script runs from within the worktree after it's created and before the AI analysis starts. Use it for setup tasks like installing dependencies or preparing the environment.",
+          "parallelLabel": "Run setup script in parallel with AI analysis",
+          "parallelHelper": "When enabled, the setup script runs simultaneously with the AI analysis instead of waiting for setup to complete first."
         },
         "cleanup": {
           "label": "Cleanup Script",
-          "helper": "This script runs from within the worktree after coding agent execution, only if changes were made. Use it for quality assurance tasks like running linters, formatters, tests, or other validation steps."
+          "helper": "This script runs from within the worktree after AI analysis execution, only if changes were made. Use it for quality assurance tasks like running linters, formatters, tests, or other validation steps."
         },
         "copyFiles": {
           "label": "Copy Files",
