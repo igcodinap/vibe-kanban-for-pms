@@ -1,0 +1,80 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id AS \"id!: Uuid\",\n                      session_id AS \"session_id!: Uuid\",\n                      parent_id AS \"parent_id: Uuid\",\n                      title,\n                      description,\n                      priority AS \"priority!: TicketPriority\",\n                      labels AS \"labels!: sqlx::types::Json<Vec<String>>\",\n                      status AS \"status!: TicketStatus\",\n                      external_id,\n                      external_url,\n                      created_at AS \"created_at!: DateTime<Utc>\"\n               FROM generated_tickets\n               WHERE id = $1",
+  "describe": {
+    "columns": [
+      {
+        "name": "id!: Uuid",
+        "ordinal": 0,
+        "type_info": "Text"
+      },
+      {
+        "name": "session_id!: Uuid",
+        "ordinal": 1,
+        "type_info": "Text"
+      },
+      {
+        "name": "parent_id: Uuid",
+        "ordinal": 2,
+        "type_info": "Text"
+      },
+      {
+        "name": "title",
+        "ordinal": 3,
+        "type_info": "Text"
+      },
+      {
+        "name": "description",
+        "ordinal": 4,
+        "type_info": "Text"
+      },
+      {
+        "name": "priority!: TicketPriority",
+        "ordinal": 5,
+        "type_info": "Text"
+      },
+      {
+        "name": "labels!: sqlx::types::Json<Vec<String>>",
+        "ordinal": 6,
+        "type_info": "Text"
+      },
+      {
+        "name": "status!: TicketStatus",
+        "ordinal": 7,
+        "type_info": "Text"
+      },
+      {
+        "name": "external_id",
+        "ordinal": 8,
+        "type_info": "Text"
+      },
+      {
+        "name": "external_url",
+        "ordinal": 9,
+        "type_info": "Text"
+      },
+      {
+        "name": "created_at!: DateTime<Utc>",
+        "ordinal": 10,
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "0396432740e6b59be8721e5735ba624290db432dea16b745266d42dcdc3f4e61"
+}

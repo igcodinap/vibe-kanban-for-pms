@@ -1,0 +1,62 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO analysis_sessions (id, title, entry_type, initial_input, repo_path, status)\n               VALUES ($1, $2, $3, $4, $5, $6)\n               RETURNING id AS \"id!: Uuid\",\n                         title,\n                         entry_type AS \"entry_type!: EntryType\",\n                         initial_input,\n                         repo_path,\n                         status AS \"status!: SessionStatus\",\n                         created_at AS \"created_at!: DateTime<Utc>\",\n                         updated_at AS \"updated_at!: DateTime<Utc>\"",
+  "describe": {
+    "columns": [
+      {
+        "name": "id!: Uuid",
+        "ordinal": 0,
+        "type_info": "Text"
+      },
+      {
+        "name": "title",
+        "ordinal": 1,
+        "type_info": "Text"
+      },
+      {
+        "name": "entry_type!: EntryType",
+        "ordinal": 2,
+        "type_info": "Text"
+      },
+      {
+        "name": "initial_input",
+        "ordinal": 3,
+        "type_info": "Text"
+      },
+      {
+        "name": "repo_path",
+        "ordinal": 4,
+        "type_info": "Text"
+      },
+      {
+        "name": "status!: SessionStatus",
+        "ordinal": 5,
+        "type_info": "Text"
+      },
+      {
+        "name": "created_at!: DateTime<Utc>",
+        "ordinal": 6,
+        "type_info": "Text"
+      },
+      {
+        "name": "updated_at!: DateTime<Utc>",
+        "ordinal": 7,
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Right": 6
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "1f43b95496617514910a5e9bee26fa97a7956b14d52d82af7f195e9d597aa74c"
+}

@@ -1,0 +1,62 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id AS \"id!: Uuid\",\n                      title,\n                      entry_type AS \"entry_type!: EntryType\",\n                      initial_input,\n                      repo_path,\n                      status AS \"status!: SessionStatus\",\n                      created_at AS \"created_at!: DateTime<Utc>\",\n                      updated_at AS \"updated_at!: DateTime<Utc>\"\n               FROM analysis_sessions\n               ORDER BY created_at DESC",
+  "describe": {
+    "columns": [
+      {
+        "name": "id!: Uuid",
+        "ordinal": 0,
+        "type_info": "Text"
+      },
+      {
+        "name": "title",
+        "ordinal": 1,
+        "type_info": "Text"
+      },
+      {
+        "name": "entry_type!: EntryType",
+        "ordinal": 2,
+        "type_info": "Text"
+      },
+      {
+        "name": "initial_input",
+        "ordinal": 3,
+        "type_info": "Text"
+      },
+      {
+        "name": "repo_path",
+        "ordinal": 4,
+        "type_info": "Text"
+      },
+      {
+        "name": "status!: SessionStatus",
+        "ordinal": 5,
+        "type_info": "Text"
+      },
+      {
+        "name": "created_at!: DateTime<Utc>",
+        "ordinal": 6,
+        "type_info": "Text"
+      },
+      {
+        "name": "updated_at!: DateTime<Utc>",
+        "ordinal": 7,
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "76c1140afb3166a29cebaa43107fd761d129de61e93a3ea498f1fca5b693382b"
+}

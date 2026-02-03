@@ -66,7 +66,7 @@ export function GeneralSettingsSection() {
   );
   const { setTheme } = useTheme();
 
-  // Executor options for the default coding agent dropdown
+  // Executor options for the default AI model dropdown
   const executorOptions = profiles
     ? Object.keys(profiles)
         .sort()
@@ -376,7 +376,7 @@ export function GeneralSettingsSection() {
         )}
       </SettingsCard>
 
-      {/* Default Coding Agent */}
+      {/* Default AI Model */}
       <SettingsCard
         title={t('settings.general.taskExecution.title')}
         description={t('settings.general.taskExecution.description')}

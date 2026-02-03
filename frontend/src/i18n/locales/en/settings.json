@@ -14,16 +14,16 @@
         "title": "Settings",
         "general": "General",
         "generalDesc": "Theme, notifications, and preferences",
-        "projects": "Projects",
-        "projectsDesc": "Project repositories and configuration",
-        "repos": "Repositories",
-        "reposDesc": "Repository scripts and configuration",
-        "agents": "Agents",
-        "agentsDesc": "Coding agent configurations",
-        "mcp": "MCP Servers",
-        "mcpDesc": "Model Context Protocol servers",
-        "organizations": "Organization Settings",
-        "organizationsDesc": "Manage organization members and permissions"
+        "projects": "Products",
+        "projectsDesc": "Your product lines and configurations",
+        "repos": "Codebases",
+        "reposDesc": "Connect codebases for context analysis",
+        "agents": "AI Configuration",
+        "agentsDesc": "Advanced AI model settings",
+        "mcp": "Extensions",
+        "mcpDesc": "Additional AI capabilities",
+        "organizations": "Team Settings",
+        "organizationsDesc": "Manage team members and permissions"
       }
     },
     "general": {
@@ -51,45 +51,45 @@
         }
       },
       "taskExecution": {
-        "title": "Default Coding Agent",
-        "description": "Choose the default coding agent for tasks.",
+        "title": "AI Analysis Model",
+        "description": "Choose the AI model for requirements analysis.",
         "executor": {
-          "label": "Default Agent Configuration",
-          "placeholder": "Select profile",
-          "helper": "Choose the default agent configuration to use when creating a task attempt."
+          "label": "Default AI Configuration",
+          "placeholder": "Select model",
+          "helper": "Choose the AI model to use for analyzing features and generating user stories."
         },
         "variant": "DEFAULT",
         "defaultLabel": "Default"
       },
       "editor": {
-        "title": "Editor",
-        "description": "Configure your code editing experience.",
+        "title": "Export Settings",
+        "description": "Configure how you share and export analysis.",
         "type": {
-          "label": "Editor Type",
-          "placeholder": "Select editor",
-          "helper": "Choose your preferred code editor interface."
+          "label": "Default Export Format",
+          "placeholder": "Select format",
+          "helper": "Choose your preferred format for exporting requirements."
         },
         "customCommand": {
-          "label": "Custom Editor Command",
-          "placeholder": "e.g., code, subl, vim",
-          "helper": "Enter the command to launch your custom editor. This will be used to open files."
+          "label": "Custom Export Command",
+          "placeholder": "e.g., pandoc",
+          "helper": "Enter a custom command for exporting documents."
         },
         "remoteSsh": {
           "host": {
-            "label": "Remote SSH Host (Optional)",
+            "label": "Remote Server Host (Optional)",
             "placeholder": "e.g., hostname or IP address",
-            "helper": "Set this if Vibe Kanban is running on a remote server. When set, clicking \"Open in Editor\" will generate a URL to open your editor via SSH instead of spawning a local command."
+            "helper": "Set this if running on a remote server."
           },
           "user": {
-            "label": "Remote SSH User (Optional)",
+            "label": "Remote Server User (Optional)",
             "placeholder": "e.g., username",
-            "helper": "SSH username for the remote connection. If not set, VS Code will use your SSH config or prompt you."
+            "helper": "Username for the remote connection."
           }
         },
         "availability": {
           "checking": "Checking availability...",
           "available": "Available",
-          "notFound": "Not found in PATH"
+          "notFound": "Not found"
         }
       },
       "github": {
@@ -192,21 +192,21 @@
       },
       "privacy": {
         "title": "Privacy",
-        "description": "Help improve Vibe-Kanban by sharing anonymous usage data.",
+        "description": "Help improve Vibe Kanban by sharing anonymous usage data.",
         "telemetry": {
           "label": "Enable Telemetry",
-          "helper": "Enables anonymous usage events tracking to help improve the application. No prompts or project information are collected."
+          "helper": "Enables anonymous usage tracking to help improve the application. No requirements or product information are collected."
         }
       },
       "taskTemplates": {
-        "title": "Tags",
-        "description": "Create reusable text snippets that can be inserted into task descriptions using @tag_name."
+        "title": "Templates",
+        "description": "Create reusable text snippets that can be inserted into requirements using @template_name."
       },
       "tags": {
         "manager": {
-          "title": "Task Tags",
-          "addTag": "Add Tag",
-          "noTags": "No tags yet. Create reusable text snippets for common task descriptions. Use @tag_name in any task.",
+          "title": "Requirement Templates",
+          "addTag": "Add Template",
+          "noTags": "No templates yet. Create reusable text snippets for common requirements. Use @template_name in any analysis.",
           "table": {
             "tagName": "Tag Name",
             "content": "Content",
@@ -273,10 +273,10 @@
       }
     },
     "agents": {
-      "title": "Coding Agent Configurations",
-      "description": "Customize the behavior of coding agents with different configurations.",
-      "loading": "Loading agent configurations...",
-      "selectAgent": "Select agent",
+      "title": "AI Model Configurations",
+      "description": "Customize AI model settings for requirements analysis.",
+      "loading": "Loading AI configurations...",
+      "selectAgent": "Select AI model",
       "save": {
         "button": "Save Agent Configurations",
         "success": "✓ Executor configurations saved successfully!",
@@ -325,14 +325,14 @@
       }
     },
     "mcp": {
-      "title": "MCP Server Configuration",
-      "description": "Configure Model Context Protocol servers to extend coding agent capabilities with custom tools and resources.",
-      "loading": "Loading MCP configuration...",
+      "title": "Extension Configuration",
+      "description": "Configure extensions to add custom tools and integrations to the AI analysis capabilities.",
+      "loading": "Loading extension configuration...",
       "applying": "Applying configuration...",
       "labels": {
-        "agent": "Agent",
-        "agentPlaceholder": "Select executor",
-        "agentHelper": "Choose which agent to configure MCP servers for.",
+        "agent": "AI Model",
+        "agentPlaceholder": "Select AI model",
+        "agentHelper": "Choose which AI model to configure extensions for.",
         "serverConfig": "Server Configuration (JSON)",
         "popularServers": "Popular servers",
         "serverHelper": "Click a card to insert that MCP Server into the JSON above.",
@@ -362,28 +362,28 @@
       }
     },
     "projects": {
-      "title": "Project Configuration",
-      "description": "Configure project-specific scripts and settings.",
-      "loading": "Loading projects...",
-      "loadError": "Failed to load projects.",
+      "title": "Product Configuration",
+      "description": "Configure your products and their settings.",
+      "loading": "Loading products...",
+      "loadError": "Failed to load products.",
       "selector": {
-        "label": "Select Project",
-        "placeholder": "Choose a project to configure",
-        "helper": "Select a project to view and edit its configuration.",
-        "noProjects": "No projects available"
+        "label": "Select Product",
+        "placeholder": "Choose a product to configure",
+        "helper": "Select a product to view and edit its configuration.",
+        "noProjects": "No products available"
       },
       "general": {
         "title": "General Settings",
-        "description": "Configure basic project information.",
+        "description": "Configure basic product information.",
         "name": {
-          "label": "Project Name",
-          "placeholder": "Enter project name",
-          "helper": "A display name for this project."
+          "label": "Product Name",
+          "placeholder": "Enter product name",
+          "helper": "A display name for this product."
         },
         "repoPath": {
-          "label": "Git Repository Path",
-          "placeholder": "/path/to/your/existing/repo",
-          "helper": "The absolute path to your git repository on disk."
+          "label": "Codebase Path (Optional)",
+          "placeholder": "/path/to/your/codebase",
+          "helper": "Connect a codebase to provide context for complexity estimation."
         }
       },
       "save": {
@@ -402,23 +402,23 @@
       }
     },
     "repos": {
-      "title": "Repository Configuration",
-      "description": "Configure scripts that run when this repository is used in workspaces.",
-      "loading": "Loading repositories...",
-      "loadError": "Failed to load repositories.",
+      "title": "Codebase Configuration",
+      "description": "Configure codebases to provide context for feature analysis and complexity estimation.",
+      "loading": "Loading codebases...",
+      "loadError": "Failed to load codebases.",
       "selector": {
-        "label": "Select Repository",
-        "placeholder": "Choose a repository to configure",
-        "helper": "Select a repository to view and edit its configuration.",
-        "noRepos": "No repositories available"
+        "label": "Select Codebase",
+        "placeholder": "Choose a codebase to configure",
+        "helper": "Select a codebase to view and edit its configuration.",
+        "noRepos": "No codebases available"
       },
       "general": {
         "title": "General Settings",
-        "description": "Configure basic repository information.",
+        "description": "Configure basic codebase information.",
         "displayName": {
           "label": "Display Name",
           "placeholder": "Enter display name",
-          "helper": "A friendly name for this repository."
+          "helper": "A friendly name for this codebase."
         },
         "path": {
           "label": "Repository Path"
@@ -426,7 +426,7 @@
         "defaultWorkingDir": {
           "label": "Default Working Directory",
           "placeholder": "e.g., packages/frontend",
-          "helper": "Subdirectory relative to the repository root where the coding agent runs for single-repo workspaces. Set when the workspace is created. Leave empty to use the repository root."
+          "helper": "Subdirectory relative to the repository root where the AI analysis runs for single-repo workspaces. Set when the workspace is created. Leave empty to use the repository root."
         },
         "defaultTargetBranch": {
           "label": "Default Target Branch",
@@ -443,13 +443,13 @@
         "description": "Configure dev server, setup, cleanup, and copy files for this repository. These scripts run whenever the repository is used in any workspace.",
         "setup": {
           "label": "Setup Script",
-          "helper": "This script runs from within the worktree after it's created and before the coding agent starts. Use it for setup tasks like installing dependencies or preparing the environment.",
-          "parallelLabel": "Run setup script in parallel with coding agent",
-          "parallelHelper": "When enabled, the setup script runs simultaneously with the coding agent instead of waiting for setup to complete first."
+          "helper": "This script runs from within the worktree after it's created and before the AI analysis starts. Use it for setup tasks like installing dependencies or preparing the environment.",
+          "parallelLabel": "Run setup script in parallel with AI analysis",
+          "parallelHelper": "When enabled, the setup script runs simultaneously with the AI analysis instead of waiting for setup to complete first."
         },
         "cleanup": {
           "label": "Cleanup Script",
-          "helper": "This script runs from within the worktree after coding agent execution, only if changes were made. Use it for quality assurance tasks like running linters, formatters, tests, or other validation steps."
+          "helper": "This script runs from within the worktree after AI analysis execution, only if changes were made. Use it for quality assurance tasks like running linters, formatters, tests, or other validation steps."
         },
         "copyFiles": {
           "label": "Copy Files",

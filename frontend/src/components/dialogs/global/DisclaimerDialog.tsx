@@ -23,31 +23,23 @@ const DisclaimerDialogImpl = NiceModal.create<NoProps>(() => {
       <DialogContent className="sm:max-w-[600px]">
         <DialogHeader>
           <div className="flex items-center gap-3">
-            <AlertTriangle className="h-6 w-6 text-destructive" />
-            <DialogTitle>Safety Notice</DialogTitle>
+            <AlertTriangle className="h-6 w-6 text-orange-500" />
+            <DialogTitle>AI-Assisted Content Notice</DialogTitle>
           </div>
           <DialogDescription className="text-left space-y-4 pt-4">
             <p>
-              Vibe Kanban runs AI coding agents with{' '}
-              <code>--dangerously-skip-permissions</code> / <code>--yolo</code>{' '}
-              by default, giving them unrestricted access to execute code and
-              run commands on your system.
+              Vibe Kanban uses AI to help you discover requirements and generate
+              user stories. The AI provides suggestions based on your input and
+              context.
             </p>
             <p>
-              <strong>Important:</strong> Always review what agents are doing
-              and ensure you have backups of important work. This software is
-              experimental - use it responsibly.
+              <strong>Important:</strong> Always review AI-generated content
+              before sharing with your team. Verify that user stories accurately
+              reflect your requirements and business needs.
             </p>
             <p>
-              Learn more at{' '}
-              <a
-                href="https://www.vibekanban.com/docs/getting-started#safety-notice"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-blue-600 dark:text-blue-400 underline hover:no-underline"
-              >
-                https://www.vibekanban.com/docs/getting-started#safety-notice
-              </a>
+              AI suggestions are a starting point - your expertise and judgment
+              are essential for creating high-quality product specifications.
             </p>
           </DialogDescription>
         </DialogHeader>

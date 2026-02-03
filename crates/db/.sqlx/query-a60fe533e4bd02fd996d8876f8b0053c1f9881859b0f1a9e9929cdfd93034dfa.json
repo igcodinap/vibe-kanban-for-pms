@@ -1,0 +1,50 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id AS \"id!: Uuid\",\n                      provider AS \"provider!: IntegrationProvider\",\n                      project_key,\n                      credentials,\n                      field_mappings AS \"field_mappings!: sqlx::types::Json<Value>\",\n                      created_at AS \"created_at!: DateTime<Utc>\"\n               FROM integrations\n               WHERE provider = $1\n               LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "name": "id!: Uuid",
+        "ordinal": 0,
+        "type_info": "Text"
+      },
+      {
+        "name": "provider!: IntegrationProvider",
+        "ordinal": 1,
+        "type_info": "Text"
+      },
+      {
+        "name": "project_key",
+        "ordinal": 2,
+        "type_info": "Text"
+      },
+      {
+        "name": "credentials",
+        "ordinal": 3,
+        "type_info": "Text"
+      },
+      {
+        "name": "field_mappings!: sqlx::types::Json<Value>",
+        "ordinal": 4,
+        "type_info": "Text"
+      },
+      {
+        "name": "created_at!: DateTime<Utc>",
+        "ordinal": 5,
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "a60fe533e4bd02fd996d8876f8b0053c1f9881859b0f1a9e9929cdfd93034dfa"
+}

@@ -18,6 +18,6 @@ export function useScriptPlaceholders(): ScriptPlaceholders {
     setup: '#!/bin/bash\nnpm install\n# Add any setup commands here...',
     dev: '#!/bin/bash\nnpm run dev\n# Add dev server start command here...',
     cleanup:
-      '#!/bin/bash\n# Add cleanup commands here...\n# This runs after coding agent execution',
+      '#!/bin/bash\n# Add cleanup commands here...\n# This runs after AI analysis execution',
   };
 }

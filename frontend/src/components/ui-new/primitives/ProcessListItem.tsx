@@ -22,7 +22,7 @@ interface ProcessListItemProps {
 }
 
 const RUN_REASON_LABELS: Record<ExecutionProcessRunReason, string> = {
-  codingagent: 'Coding Agent',
+  codingagent: 'AI Assistant',
   setupscript: 'Setup Script',
   cleanupscript: 'Cleanup Script',
   devserver: 'Dev Server',

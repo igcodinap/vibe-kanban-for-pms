@@ -1,0 +1,62 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE analysis_sessions\n               SET title = $2, status = $3, updated_at = datetime('now', 'subsec')\n               WHERE id = $1\n               RETURNING id AS \"id!: Uuid\",\n                         title,\n                         entry_type AS \"entry_type!: EntryType\",\n                         initial_input,\n                         repo_path,\n                         status AS \"status!: SessionStatus\",\n                         created_at AS \"created_at!: DateTime<Utc>\",\n                         updated_at AS \"updated_at!: DateTime<Utc>\"",
+  "describe": {
+    "columns": [
+      {
+        "name": "id!: Uuid",
+        "ordinal": 0,
+        "type_info": "Text"
+      },
+      {
+        "name": "title",
+        "ordinal": 1,
+        "type_info": "Text"
+      },
+      {
+        "name": "entry_type!: EntryType",
+        "ordinal": 2,
+        "type_info": "Text"
+      },
+      {
+        "name": "initial_input",
+        "ordinal": 3,
+        "type_info": "Text"
+      },
+      {
+        "name": "repo_path",
+        "ordinal": 4,
+        "type_info": "Text"
+      },
+      {
+        "name": "status!: SessionStatus",
+        "ordinal": 5,
+        "type_info": "Text"
+      },
+      {
+        "name": "created_at!: DateTime<Utc>",
+        "ordinal": 6,
+        "type_info": "Text"
+      },
+      {
+        "name": "updated_at!: DateTime<Utc>",
+        "ordinal": 7,
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "81fbe1ad12cac7364212b68f065964c09c7e0cd302a19be0539ea04db63b7825"
+}

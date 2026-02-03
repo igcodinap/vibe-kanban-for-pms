@@ -9,26 +9,26 @@ import { cn } from '@/lib/utils';
 
 const TOPIC_IDS = [
   'welcome',
-  'commandBar',
-  'contextBar',
-  'sidebar',
-  'multiRepo',
+  'discovery',
+  'refine',
+  'stories',
+  'integrations',
+  'jiraSetup',
+  'linearSetup',
+  'export',
   'sessions',
-  'preview',
-  'diffs',
-  'classicUi',
 ] as const;
 
 const TOPIC_IMAGES: Record<(typeof TOPIC_IDS)[number], string> = {
   welcome: '/guide-images/welcome.png',
-  commandBar: '/guide-images/command-bar.png',
-  contextBar: '/guide-images/context-bar.png',
-  sidebar: '/guide-images/sidebar.png',
-  multiRepo: '/guide-images/multi-repo.png',
+  discovery: '/guide-images/discovery.png',
+  refine: '/guide-images/refine.png',
+  stories: '/guide-images/stories.png',
+  integrations: '/guide-images/integrations.png',
+  jiraSetup: '/guide-images/jira-setup.png',
+  linearSetup: '/guide-images/linear-setup.png',
+  export: '/guide-images/export.png',
   sessions: '/guide-images/sessions.png',
-  preview: '/guide-images/preview.png',
-  diffs: '/guide-images/diffs.png',
-  classicUi: '/guide-images/classic-ui.png',
 };
 
 const WorkspacesGuideDialogImpl = NiceModal.create<NoProps>(() => {

@@ -44,6 +44,9 @@ import { TerminalProvider } from '@/contexts/TerminalContext';
 import { Workspaces } from '@/pages/ui-new/Workspaces';
 import { WorkspacesLanding } from '@/pages/ui-new/WorkspacesLanding';
 import { ElectricTestPage } from '@/pages/ui-new/ElectricTestPage';
+import { AnalyzeLanding } from '@/pages/ui-new/AnalyzeLanding';
+import { AnalyzeSession } from '@/pages/ui-new/AnalyzeSession';
+import { AnalysisProvider } from '@/contexts/AnalysisContext';
 
 const SentryRoutes = Sentry.withSentryReactRouterV6Routing(Routes);
 
@@ -84,14 +87,12 @@ function AppContent() {
         return;
       }
 
-      // 2) Onboarding - configure executor and editor
+      // 2) Onboarding - welcome and optional integration setup
       if (!config.onboarding_acknowledged) {
-        const result = await OnboardingDialog.show();
+        await OnboardingDialog.show();
         if (!cancelled) {
           await updateAndSaveConfig({
             onboarding_acknowledged: true,
-            executor_profile: result.profile,
-            editor: result.editor,
           });
         }
         OnboardingDialog.hide();
@@ -196,6 +197,21 @@ function AppContent() {
               <Route path="create" element={<Workspaces />} />
               <Route path="electric-test" element={<ElectricTestPage />} />
               <Route path=":workspaceId" element={<Workspaces />} />
+            </Route>
+
+            {/* ========== PM ANALYSIS ROUTES ========== */}
+            <Route
+              path="/analyze"
+              element={
+                <NewDesignScope>
+                  <AnalysisProvider>
+                    <NewDesignLayout />
+                  </AnalysisProvider>
+                </NewDesignScope>
+              }
+            >
+              <Route index element={<AnalyzeLanding />} />
+              <Route path=":sessionId" element={<AnalyzeSession />} />
             </Route>
           </SentryRoutes>
         </SearchProvider>
